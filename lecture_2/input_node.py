@@ -1,4 +1,4 @@
-from node import Node
+from lecture_2.node import Node
 
 class InputNode(Node):
     """Represents an input (leaf node) in the computation graph."""

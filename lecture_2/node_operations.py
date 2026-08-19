@@ -1,4 +1,4 @@
-from node import Node
+from lecture_2.node import Node
 
 class Add(Node):
     """Add the dependencies."""
@@ -55,3 +55,41 @@ class Squared(Node):
     def backward(self):  # @inspect self
         x, = self.dependencies
         x.grad += 2 * x.value * self.grad  # @inspect self
+
+def topological_sort(node: Node) -> list[Node]:
+    """
+    Return node, the dependencies of node, their dependencies, etc. in topological order.
+    where a node follows its dependencies.
+    """
+    visited: set[int] = set()
+    result: list[Node] = []
+
+    def traverse(node: Node):
+        if id(node) in visited:
+            return
+        visited.add(id(node))
+        for dep in node.dependencies:
+            traverse(dep)
+        result.append(node)
+
+    traverse(node)
+    return result
+
+def backpropagation(root: Node):
+    # Gather all the recursive dependencies of root in order for traversal.
+    nodes = topological_sort(root)  # @stepover
+    order = [node.name for node in nodes]  # @inspect order @stepover
+
+    # Forward pass
+    for node in nodes:  # @inspect node.name
+        node.forward()  # @inspect root
+
+    # Initialize all gradients to 0
+    for node in nodes:  # @inspect node.name
+        node.grad = np.zeros_like(node.value)  # @inspect root @stepover
+    # ...except root
+    root.grad = np.ones_like(root.value)  # @inspect root
+
+    # Backward pass
+    for node in reversed(nodes):  # @inspect node.name
+        node.backward()  # @inspect root
