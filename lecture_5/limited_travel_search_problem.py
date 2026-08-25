@@ -1,5 +1,6 @@
 from lecture_5.search_problem import SearchProblem
 from lecture_5.step import Step
+from lecture_5.travel_state import TravelState
 
 class LimitedTravelSearchProblem(SearchProblem):
     def __init__(self, num_locs: int, starting_tickets: int):

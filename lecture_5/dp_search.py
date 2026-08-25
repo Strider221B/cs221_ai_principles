@@ -19,7 +19,7 @@ class DPSearch:
     
         state = self._problem.start_state()  # @inspect state @stepover
         solution = self._future_solution(state)  # @inspect cache solution num_explored
-        return solution, self._num_explored
+        return solution, self._num_explored, self._cache
 
     def _future_solution(self, state: Any) -> Solution:  # @inspect state
         """Return the best solution from `state` (its cost is the future cost)."""
